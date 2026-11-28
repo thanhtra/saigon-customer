@@ -203,48 +203,6 @@ const RoomDetailPage = ({ room }) => {
         }
     };
 
-    // const downloadAllImages = async () => {
-    //     const images = (room.uploads || [])
-    //         .filter(img => img.file_path)
-    //         .map(img => `${process.env.NEXT_PUBLIC_API_URL}/uploads${img.file_path}`);
-
-    //     if (!images.length) {
-    //         toast.error('Không có hình');
-    //         return;
-    //     }
-
-    //     for (let i = 0; i < images.length; i++) {
-    //         try {
-    //             const url = images[i];
-
-    //             const res = await fetch(url);
-    //             if (!res.ok) throw new Error();
-
-    //             const blob = await res.blob();
-    //             const objectUrl = URL.createObjectURL(blob);
-
-    //             const a = document.createElement('a');
-    //             a.href = objectUrl;
-
-    //             const random = Math.floor(Math.random() * 100000);
-    //             a.download = `${room.room_code || 'room'}-${random}.jpg`;
-
-    //             document.body.appendChild(a);
-    //             a.click();
-    //             a.remove();
-
-    //             URL.revokeObjectURL(objectUrl);
-
-    //             await new Promise(r => setTimeout(r, 500));
-    //         } catch (err) {
-    //             console.log('❌ Lỗi ảnh:', images[i], err);
-    //         }
-    //     }
-
-    //     toast.success('Hoàn tất tải hình');
-
-    // };
-
     const downloadAllImages = async () => {
         const images = (room.uploads || [])
             .filter(img => img.file_path)
@@ -255,48 +213,38 @@ const RoomDetailPage = ({ room }) => {
             return;
         }
 
-        try {
-            // Tải tất cả ảnh song song
-            const files = await Promise.all(
-                images.map(async (url, i) => {
-                    const res = await fetch(url);
-                    if (!res.ok) throw new Error(`Fetch lỗi: ${url}`);
-                    const blob = await res.blob();
-                    const ext = blob.type.split('/')[1] || 'jpg';
-                    return new File(
-                        [blob],
-                        `${room.room_code || 'room'}-${i + 1}.${ext}`,
-                        { type: blob.type || 'image/jpeg' }
-                    );
-                })
-            );
+        for (let i = 0; i < images.length; i++) {
+            try {
+                const url = images[i];
 
-            // iOS / Android: dùng share sheet
-            if (navigator.canShare && navigator.canShare({ files })) {
-                await navigator.share({ files });
-                toast.success('Hoàn tất');
-                return;
-            }
+                const res = await fetch(url);
+                if (!res.ok) throw new Error();
 
-            // Desktop: tải từng file như cũ
-            for (const file of files) {
-                const objectUrl = URL.createObjectURL(file);
+                const blob = await res.blob();
+                const objectUrl = URL.createObjectURL(blob);
+
                 const a = document.createElement('a');
                 a.href = objectUrl;
-                a.download = file.name;
+
+                const random = Math.floor(Math.random() * 100000);
+                a.download = `${room.room_code || 'room'}-${random}.jpg`;
+
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setTimeout(() => URL.revokeObjectURL(objectUrl), 10000); // đừng revoke ngay
+
+                URL.revokeObjectURL(objectUrl);
+
                 await new Promise(r => setTimeout(r, 500));
+            } catch (err) {
+                console.log('❌ Lỗi ảnh:', images[i], err);
             }
-            toast.success('Hoàn tất tải hình');
-        } catch (err) {
-            if (err?.name === 'AbortError') return; // người dùng đóng share sheet
-            console.log('❌ Lỗi tải ảnh:', err);
-            toast.error('Tải hình thất bại');
         }
+
+        toast.success('Hoàn tất tải hình');
+
     };
+
 
     return (
         <>
