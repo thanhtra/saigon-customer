@@ -266,6 +266,88 @@ const LandDetailPage = ({ land }) => {
         }
     };
 
+    // const downloadAllImages = async () => {
+    //     const uploads = (land?.uploads || [])
+    //         .filter((image) => image?.file_path)
+    //         .sort((a, b) => {
+    //             if (a.is_cover && !b.is_cover) return -1;
+    //             if (!a.is_cover && b.is_cover) return 1;
+    //             return 0;
+    //         });
+
+    //     if (!uploads.length) {
+    //         toast.error('Không có hình nhà');
+    //         return;
+    //     }
+
+    //     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+    //     if (!apiUrl) {
+    //         toast.error('Chưa cấu hình API URL');
+    //         return;
+    //     }
+
+    //     try {
+    //         for (let i = 0; i < uploads.length; i++) {
+    //             const image = uploads[i];
+
+    //             const imageUrl = `${apiUrl}/uploads${image.file_path}`;
+
+    //             try {
+    //                 const response = await fetch(imageUrl);
+
+    //                 if (!response.ok) {
+    //                     throw new Error(
+    //                         `HTTP ${response.status}`
+    //                     );
+    //                 }
+
+    //                 const blob = await response.blob();
+
+    //                 const objectUrl = URL.createObjectURL(blob);
+
+    //                 const extension =
+    //                     image.file_path
+    //                         ?.split('.')
+    //                         ?.pop()
+    //                         ?.split('?')[0] || 'jpg';
+
+    //                 const fileName = image.is_cover
+    //                     ? `${land?.land_code || 'nha'}-cover.${extension}`
+    //                     : `${land?.land_code || 'nha'}-${String(i + 1).padStart(2, '0')}.${extension}`;
+
+    //                 const link = document.createElement('a');
+
+    //                 link.href = objectUrl;
+    //                 link.download = fileName;
+
+    //                 document.body.appendChild(link);
+    //                 link.click();
+    //                 link.remove();
+
+    //                 URL.revokeObjectURL(objectUrl);
+
+    //                 // Delay để browser không chặn multiple downloads
+    //                 await new Promise((resolve) =>
+    //                     setTimeout(resolve, 700)
+    //                 );
+    //             } catch (error) {
+    //                 console.error(
+    //                     'Không tải được hình:',
+    //                     imageUrl,
+    //                     error
+    //                 );
+    //             }
+    //         }
+
+    //         toast.success(`Đã tải ${uploads.length} hình`);
+    //     } catch (error) {
+    //         console.error('Download images error:', error);
+    //         toast.error('Tải hình thất bại');
+    //     }
+    // };
+
+
     const downloadAllImages = async () => {
         const uploads = (land?.uploads || [])
             .filter((image) => image?.file_path)
@@ -287,66 +369,86 @@ const LandDetailPage = ({ land }) => {
             return;
         }
 
+        const landCode = land?.land_code || 'nha';
+
         try {
-            for (let i = 0; i < uploads.length; i++) {
-                const image = uploads[i];
+            // 1. Tải tất cả ảnh song song, bỏ qua ảnh lỗi
+            const results = await Promise.all(
+                uploads.map(async (image, i) => {
+                    const imageUrl = `${apiUrl}/uploads${image.file_path}`;
 
-                const imageUrl = `${apiUrl}/uploads${image.file_path}`;
+                    try {
+                        const response = await fetch(imageUrl);
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-                try {
-                    const response = await fetch(imageUrl);
+                        const blob = await response.blob();
 
-                    if (!response.ok) {
-                        throw new Error(
-                            `HTTP ${response.status}`
-                        );
+                        const extension =
+                            image.file_path?.split('.')?.pop()?.split('?')[0] ||
+                            blob.type.split('/')[1] ||
+                            'jpg';
+
+                        const fileName = image.is_cover
+                            ? `${landCode}-cover.${extension}`
+                            : `${landCode}-${String(i + 1).padStart(2, '0')}.${extension}`;
+
+                        return new File([blob], fileName, {
+                            type: blob.type || 'image/jpeg',
+                        });
+                    } catch (error) {
+                        console.error('Không tải được hình:', imageUrl, error);
+                        return null;
                     }
+                })
+            );
 
-                    const blob = await response.blob();
+            const files = results.filter(Boolean);
 
-                    const objectUrl = URL.createObjectURL(blob);
-
-                    const extension =
-                        image.file_path
-                            ?.split('.')
-                            ?.pop()
-                            ?.split('?')[0] || 'jpg';
-
-                    const fileName = image.is_cover
-                        ? `${land?.land_code || 'nha'}-cover.${extension}`
-                        : `${land?.land_code || 'nha'}-${String(i + 1).padStart(2, '0')}.${extension}`;
-
-                    const link = document.createElement('a');
-
-                    link.href = objectUrl;
-                    link.download = fileName;
-
-                    document.body.appendChild(link);
-                    link.click();
-                    link.remove();
-
-                    URL.revokeObjectURL(objectUrl);
-
-                    // Delay để browser không chặn multiple downloads
-                    await new Promise((resolve) =>
-                        setTimeout(resolve, 700)
-                    );
-                } catch (error) {
-                    console.error(
-                        'Không tải được hình:',
-                        imageUrl,
-                        error
-                    );
-                }
+            if (!files.length) {
+                toast.error('Tải hình thất bại');
+                return;
             }
 
-            toast.success(`Đã tải ${uploads.length} hình`);
+            // 2. iPhone / Android: dùng share sheet -> "Lưu N hình ảnh"
+            if (navigator.canShare && navigator.canShare({ files })) {
+                try {
+                    await navigator.share({ files });
+                    toast.success(`Đã xử lý ${files.length} hình`);
+                } catch (error) {
+                    // Người dùng đóng share sheet thì không báo lỗi
+                    if (error?.name !== 'AbortError') {
+                        console.error('Share error:', error);
+                        toast.error('Không thể mở chia sẻ, hãy thử lại');
+                    }
+                }
+                return;
+            }
+
+            // 3. Desktop: tải từng file
+            for (const file of files) {
+                const objectUrl = URL.createObjectURL(file);
+
+                const link = document.createElement('a');
+                link.href = objectUrl;
+                link.download = file.name;
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                // Không revoke ngay, đợi một lúc để download kịp bắt đầu
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+
+                // Delay để browser không chặn multiple downloads
+                await new Promise((resolve) => setTimeout(resolve, 700));
+            }
+
+            toast.success(`Đã tải ${files.length} hình`);
         } catch (error) {
             console.error('Download images error:', error);
             toast.error('Tải hình thất bại');
         }
     };
-
 
     const coverImage = land?.uploads?.find(upload => upload.is_cover);
     const title = `${land.title} - ${formatVnd(land.price)}`;
