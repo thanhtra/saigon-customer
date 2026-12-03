@@ -707,7 +707,7 @@ const PostRoomCreate = ({ slug = '', displayList }) => {
                                 name="room.description"
                                 control={control}
                                 label="Mô tả chi tiết"
-                                height={300}
+                                height={450}
                                 required
                             />
                         </div>
