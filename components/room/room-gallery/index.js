@@ -94,12 +94,12 @@ const RoomGallery = ({ images = [], room }) => {
     // Ảnh phòng từ DB + ảnh tuyển dụng luôn nằm cuối
     const items = useMemo(
         () => [
+            RECRUIT_IMAGE,
             ...images.map((img) => ({
                 id: img.id,
                 src: imageUrl(img.file_path),
                 alt: room?.title || 'room',
             })),
-            RECRUIT_IMAGE,
         ],
         [images, imageUrl, room]
     );
