@@ -11,15 +11,15 @@ import { formatVnd, formatArea } from 'lib/utils';
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-
 import LandActionsDetail from 'components/common/land-actions-detail';
-
 import {
     FurnitureStatusLabels,
     HouseDirectionLabels,
     LandAmenityLabels,
     LegalStatusLabels,
 } from 'lib/constants/data';
+import AffiliateCategorySection from 'components/common/affiliate-category-section';
+import { shopeeCategories } from 'lib/constants/affiliate';
 
 
 
@@ -32,9 +32,12 @@ export async function getServerSideProps({ params }) {
             return { notFound: true };
         }
 
+        const { getRandomCategoryImages } = require('lib/utils/affiliate-images');
+
         return {
             props: {
                 land: res.result,
+                categories: getRandomCategoryImages(shopeeCategories),
             },
         };
     } catch {
@@ -42,7 +45,7 @@ export async function getServerSideProps({ params }) {
     }
 }
 
-const LandDetailPage = ({ land }) => {
+const LandDetailPage = ({ land, categories }) => {
     const dispatch = useDispatch();
     const { user } = useSelector((state) => state.users);
 
@@ -431,6 +434,8 @@ const LandDetailPage = ({ land }) => {
                         )}
                     </aside>
                 </div>
+
+                <AffiliateCategorySection categories={categories} />
 
                 <PopupContact
                     isShow={isContactOpen}

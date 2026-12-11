@@ -10,10 +10,10 @@ import { formatOtherFee, formatVnd } from 'lib/utils';
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-
 import RoomActionsDetail from 'components/common/room-actions-detail';
-
 import { WaterUnitOptions, RentalAmenityOptions } from 'lib/constants/data';
+import AffiliateCategorySection from 'components/common/affiliate-category-section';
+import { shopeeCategories } from 'lib/constants/affiliate';
 
 export async function getServerSideProps({ params }) {
     try {
@@ -24,9 +24,12 @@ export async function getServerSideProps({ params }) {
             return { notFound: true };
         }
 
+        const { getRandomCategoryImages } = require('lib/utils/affiliate-images');
+
         return {
             props: {
                 room: res.result,
+                categories: getRandomCategoryImages(shopeeCategories),
             },
         };
     } catch {
@@ -34,7 +37,7 @@ export async function getServerSideProps({ params }) {
     }
 }
 
-const RoomDetailPage = ({ room }) => {
+const RoomDetailPage = ({ room, categories }) => {
     const dispatch = useDispatch();
     const { user } = useSelector((state) => state.users);
 
@@ -324,6 +327,7 @@ const RoomDetailPage = ({ room }) => {
                     </aside>
                 </div>
 
+                <AffiliateCategorySection categories={categories} />
 
                 <PopupContact
                     isShow={isContactOpen}
