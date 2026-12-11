@@ -1,0 +1,239 @@
+.customer-demand-page {
+    padding: 16px 10px;
+
+    .demand-toolbar {
+        display: flex;
+        flex-wrap: wrap; // mobile: ô tìm kiếm 1 hàng, 2 nút ở hàng dưới
+        gap: 10px;
+        margin-bottom: 16px;
+
+        @include breakpoint(tablet) {
+            flex-wrap: nowrap;
+        }
+
+        .demand-search {
+            flex: 1 1 100%;
+            min-width: 0;
+
+            @include breakpoint(tablet) {
+                flex: 1 1 auto;
+            }
+
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            background: #fff;
+            font-size: 14px;
+            transition: all 0.18s ease;
+
+            &:focus {
+                outline: none;
+                border-color: var(--color-main-green);
+                box-shadow: 0 0 0 3px rgba(0, 150, 90, 0.08);
+            }
+        }
+
+        .btn-search {
+            flex: 1;
+            height: 44px;
+            padding: 0 22px;
+            border-radius: 12px;
+            border: 1px solid var(--color-main-green);
+            background: var(--color-main-green);
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+
+            @include breakpoint(tablet) {
+                flex: 0 0 auto;
+            }
+
+            &:hover:not(:disabled) {
+                box-shadow: 0 0 0 3px rgba(0, 150, 90, 0.18);
+            }
+
+            &:disabled {
+                opacity: 0.75;
+                cursor: wait;
+            }
+        }
+
+        .btn-reload {
+            flex: 1;
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            background: #fff;
+            color: #076836;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+
+            &:hover {
+                border-color: var(--color-main-green);
+                box-shadow: 0 0 0 3px rgba(0, 150, 90, 0.08);
+            }
+
+            @include breakpoint(tablet) {
+                flex: 0 0 auto;
+            }
+
+            &.is-loading {
+                opacity: 0.75;
+                cursor: wait;
+            }
+        }
+    }
+
+    .demand-error {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: #fef2f2;
+        color: #b42318;
+        font-size: 14px;
+    }
+
+    .demand-empty {
+        padding: 40px 0;
+        text-align: center;
+        font-size: 15px;
+        color: #666;
+    }
+
+    /* ===============================
+     * DANH SÁCH DẠNG BẢNG: mã | thời gian xem | nhu cầu | copy
+     * =============================== */
+    .demand-list {
+        list-style: none;
+        margin: 0 0 20px;
+        padding: 0;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 14px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+
+    .demand-head {
+        display: none;
+
+        @include breakpoint(tablet) {
+            display: grid;
+            grid-template-columns: 130px 150px minmax(0, 1fr) 130px;
+            gap: 20px;
+            padding: 12px 20px;
+            background: #f5f6f7;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+        }
+    }
+
+    .demand-item {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.18s ease;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: #fafbfa;
+        }
+
+        @include breakpoint(tablet) {
+            display: grid;
+            grid-template-columns: 130px 150px minmax(0, 1fr) 130px;
+            align-items: start;
+            gap: 20px;
+            padding: 14px 20px;
+        }
+
+        .demand-cell {
+            font-size: 14px;
+            line-height: 1.55;
+            color: #333;
+            min-width: 0;
+
+            // Mobile: nhãn và giá trị cùng một dòng
+            &::before {
+                content: attr(data-label) ': ';
+                display: inline;
+                font-size: 13px;
+                font-weight: 500;
+                color: #777;
+                margin-right: 4px;
+
+                @include breakpoint(tablet) {
+                    display: none;
+                }
+            }
+
+            @include breakpoint(tablet) {
+                font-size: 15px;
+            }
+        }
+
+        .demand-code {
+            font-weight: 500;
+            color: #111;
+            overflow-wrap: anywhere;
+        }
+
+        .demand-time {
+            white-space: nowrap;
+        }
+
+        .demand-note {
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+
+            &.is-empty {
+                color: #999;
+                font-style: italic;
+            }
+        }
+
+        .btn-copy-demand {
+            width: 100%;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            background: #fff;
+            color: #076836;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+
+            &:hover:not(:disabled) {
+                border-color: var(--color-main-green);
+                box-shadow: 0 0 0 3px rgba(0, 150, 90, 0.08);
+            }
+
+            &:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+
+            &.is-copied {
+                background: var(--color-main-green);
+                border-color: var(--color-main-green);
+                color: #fff;
+            }
+        }
+    }
+}

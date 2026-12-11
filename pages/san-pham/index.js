@@ -14,9 +14,9 @@ export default function ProductCategoryPage() {
             /> */}
 
             <section className="container category-page">
-                <Breadcrumb
-                    title="Danh mục sản phẩm"
-                />
+                <div className="page-head">
+                    <Breadcrumb title="Danh mục sản phẩm" />
+                </div>
 
                 <div className="category-grid">
                     {shopeeCategories.map(cat => (

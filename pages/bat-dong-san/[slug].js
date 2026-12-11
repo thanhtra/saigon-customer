@@ -367,7 +367,9 @@ const LandDetailPage = ({ land }) => {
             /> */}
 
             <section className="container land-detail-page">
-                <Breadcrumb menu={PageUrl.Land} title={land.title} />
+                <div className="page-head">
+                    <Breadcrumb menu={PageUrl.Land} title={land.title} />
+                </div>
 
                 <div className="land-detail-grid">
                     <div className="land-detail-left">

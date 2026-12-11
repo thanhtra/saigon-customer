@@ -257,7 +257,9 @@ const RoomDetailPage = ({ room }) => {
             /> */}
 
             <section className="container room-detail-page">
-                <Breadcrumb menu={PageUrl.Rental} title={room.title} />
+                <div className="page-head">
+                    <Breadcrumb menu={PageUrl.Rental} title={room.title} />
+                </div>
 
                 <div className="room-detail-grid">
                     <div className="room-detail-left">

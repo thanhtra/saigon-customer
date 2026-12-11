@@ -70,7 +70,9 @@ const RegisterPage = () => {
 
     return (
         <section className="container register-page">
-            <Breadcrumb title="Tạo tài khoản" />
+            <div className="page-head">
+                <Breadcrumb title="Tạo tài khoản" />
+            </div>
 
             <div className="auth-content">
                 <h2 className="auth-title">Tạo tài khoản</h2>

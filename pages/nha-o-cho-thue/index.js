@@ -5,6 +5,9 @@ import RoomsContent from 'components/room/rooms-content';
 import { useRoomRouter } from 'hooks/useRoomRouter';
 import { getRooms } from 'lib/api/room.api';
 import { normalizeRoomQuery } from 'lib/utils/normalizeRoomQuery';
+import { PageUrl, UserRole } from 'lib/constants/tech';
+import Link from 'next/link';
+import { useSelector } from 'react-redux';
 
 export async function getServerSideProps({ query }) {
     try {
@@ -38,6 +41,10 @@ export async function getServerSideProps({ query }) {
 
 const RentalPage = ({ rooms, meta }) => {
     const { query, search, paginate } = useRoomRouter();
+    const { user } = useSelector(state => state.users);
+    const isAdmin = user?.role === UserRole.Admin;
+    const isSales = user?.role === UserRole.Sale;
+    const hasAccess = isAdmin || isSales;
 
     return (
         <>
@@ -49,9 +56,19 @@ const RentalPage = ({ rooms, meta }) => {
             /> */}
 
             <section className="container rooms-page">
-                <Breadcrumb
-                    title={`Tất cả ${meta?.itemCount ?? 0} nhà ở cho thuê`}
-                />
+                <div className="page-head">
+                    <Breadcrumb
+                        title={`Tất cả ${meta?.itemCount ?? 0} nhà ở cho thuê`}
+                    />
+
+                    {hasAccess && (
+                        <Link href={PageUrl.CustomerDemand}>
+                            <a className="btn-get-demand">
+                                Lấy nhu cầu
+                            </a>
+                        </Link>
+                    )}
+                </div>
 
                 <div className="rooms-main">
                     <aside className="section-filter">

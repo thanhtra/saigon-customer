@@ -9,7 +9,9 @@ const ForgotPasswordPage = () => {
 
     return (
         <section className="container forgot-password-page">
-            <Breadcrumb title="Quên mật khẩu" />
+            <div className="page-head">
+                <Breadcrumb title="Quên mật khẩu" />
+            </div>
 
             <div className="auth-content">
                 <h2 className="auth-title">Quên mật khẩu</h2>
@@ -51,7 +53,7 @@ export default ForgotPasswordPage;
 
 
 
-// 
+//
 // import { useCallback, useState } from 'react';
 // import { useForm } from 'react-hook-form';
 // import { useRouter } from 'next/router';

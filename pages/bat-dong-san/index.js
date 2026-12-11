@@ -49,9 +49,11 @@ const LandPage = ({ lands, meta }) => {
             /> */}
 
             <section className="container lands-page">
-                <Breadcrumb
-                    title={`Tất cả ${meta?.itemCount ?? 0} bất động sản`}
-                />
+                <div className="page-head">
+                    <Breadcrumb
+                        title={`Tất cả ${meta?.itemCount ?? 0} bất động sản`}
+                    />
+                </div>
 
                 <div className="lands-main">
                     <aside className="section-filter">

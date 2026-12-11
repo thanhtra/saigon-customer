@@ -32,7 +32,9 @@ const PostRoomPage = () => {
     return (
         <>
             {user && user?.id && <section className="container post-room-page">
-                <Breadcrumb menu={PageUrl.Rooms} title='Đăng tin nhà ở cho thuê' />
+                <div className="page-head">
+                    <Breadcrumb menu={PageUrl.Rental} title='Đăng tin nhà ở cho thuê' />
+                </div>
 
                 <div className='post-room'>
                     <PostRoomCreate slug={slug} displayList={displayListHandle} />

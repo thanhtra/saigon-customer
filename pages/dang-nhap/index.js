@@ -73,7 +73,9 @@ const LoginPage = () => {
 
     return (
         <section className="container login-page">
-            <Breadcrumb title="Đăng nhập" />
+            <div className="page-head">
+                <Breadcrumb title="Đăng nhập" />
+            </div>
 
             <div className="auth-content">
                 <h2 className="auth-title">Đăng nhập</h2>

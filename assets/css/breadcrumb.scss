@@ -1,5 +1,19 @@
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    height: 30px;
+
+    > :first-child {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
 .breadcrumb {
-    padding: 0 0 20px;
+    padding: 0px;
 
     .breadcrumb-list {
         display: flex;

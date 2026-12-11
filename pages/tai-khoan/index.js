@@ -38,7 +38,9 @@ const ProfilePage = () => {
     return (
         <>
             <section className="container profile-page">
-                <Breadcrumb title={'Tài khoản'} />
+                <div className="page-head">
+                    <Breadcrumb title={'Tài khoản'} />
+                </div>
 
                 <div className="profile-main">
                     <div className="profiles-filter">
