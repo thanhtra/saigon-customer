@@ -2,6 +2,8 @@ import Pagination from 'components/common/pagination';
 import { useEffect, useMemo, useState } from 'react';
 import { buildPostText, copyText, normalizeDemand } from 'lib/utils/customer-demand';
 
+const COPIED_RESET_MS = 2000;
+
 const CustomerDemandList = ({
     user = {},
     demands = [],
@@ -13,7 +15,8 @@ const CustomerDemandList = ({
     onPageChange,
 }) => {
     const [input, setInput] = useState(keyword);
-    const [copiedId, setCopiedId] = useState(null);
+    const [copiedId, setCopiedId] = useState(null);         // đã copy nội dung bài đăng
+    const [copiedCodeId, setCopiedCodeId] = useState(null); // đã copy mã nhu cầu
 
     useEffect(() => {
         setInput(keyword);
@@ -29,7 +32,16 @@ const CustomerDemandList = ({
     const handleCopy = async (d) => {
         if (await copyText(buildPostText(d, user.phone))) {
             setCopiedId(d.id);
-            setTimeout(() => setCopiedId((cur) => (cur === d.id ? null : cur)), 2000);
+            setTimeout(() => setCopiedId((cur) => (cur === d.id ? null : cur)), COPIED_RESET_MS);
+        }
+    };
+
+    const handleCopyCode = async (d) => {
+        if (!d.code) return;
+
+        if (await copyText(String(d.code))) {
+            setCopiedCodeId(d.id);
+            setTimeout(() => setCopiedCodeId((cur) => (cur === d.id ? null : cur)), COPIED_RESET_MS);
         }
     };
 
@@ -54,7 +66,7 @@ const CustomerDemandList = ({
                 <button
                     type="button"
                     className={`btn-reload ${loading ? 'is-loading' : ''}`}
-                    onClick={handleReload}   // trước đây là onClick={onReload}
+                    onClick={handleReload}
                     disabled={loading}
                 >
                     {loading ? 'Đang tải...' : 'Tải lại'}
@@ -78,10 +90,24 @@ const CustomerDemandList = ({
 
                     {items.map((d) => {
                         const copied = copiedId === d.id;
+                        const codeCopied = copiedCodeId === d.id;
+
                         return (
                             <li key={d.id} className="demand-item">
                                 <div className="demand-cell demand-code" data-label="Mã">
-                                    {d.code || '—'}
+                                    {d.code ? (
+                                        <button
+                                            type="button"
+                                            className={`demand-code-btn ${codeCopied ? 'is-copied' : ''}`}
+                                            onClick={() => handleCopyCode(d)}
+                                            title="Bấm để copy mã"
+                                            aria-label={`Copy mã nhu cầu ${d.code}`}
+                                        >
+                                            {codeCopied ? 'Đã copy' : d.code}
+                                        </button>
+                                    ) : (
+                                        '—'
+                                    )}
                                 </div>
 
                                 <div className="demand-cell demand-time" data-label="Ngày vào ở">

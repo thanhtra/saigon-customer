@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     height: 30px;
 
     > :first-child {
@@ -25,9 +25,10 @@
 
         li {
             font-size: 14px;
-            color: #9ca3af;
+            color: #111827;
             display: flex;
             align-items: center;
+            font-weight: 700;
 
             &:not(:first-child)::before {
                 content: "/";
@@ -38,13 +39,12 @@
             &.b-menu {
                 color: var(--color-main-green);
                 white-space: nowrap;
-                font-weight: 500;
             }
 
-            &.active {
-                color: #111827;
-                font-weight: 500;
-            }
+            // &.active {
+            //     color: #111827;
+            //     font-weight: 500;
+            // }
 
             span {
                 white-space: normal;

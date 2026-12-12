@@ -236,4 +236,30 @@
             }
         }
     }
+
+    .demand-code-btn {
+        padding: 0;
+        font: inherit;
+        font-weight: 600;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-bottom: 1px dashed currentColor;
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: #076836;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #0a8f4e;
+            outline-offset: 2px;
+        }
+
+        &.is-copied {
+            color: #076836;
+            border-bottom-style: solid;
+        }
+    }
 }
