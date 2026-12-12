@@ -88,29 +88,6 @@
         }
     }
 
-    .btn-get-demand {
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 30px;
-        padding: 0 16px;
-        border-radius: 12px;
-        border: 1px solid rgba(0, 0, 0, 0.10);
-        background: #fff;
-        color: #076836;
-        font-weight: 500;
-        font-size: 14px;
-        white-space: nowrap;
-        text-decoration: none;
-        transition: all 0.18s ease;
-
-        &:hover {
-            border-color: var(--color-main-green);
-            box-shadow: 0 0 0 3px rgba(0, 150, 90, 0.08);
-        }
-    }
-
 }
 
 .post-room-page {

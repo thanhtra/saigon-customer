@@ -5,6 +5,8 @@ import LandsContent from 'components/land/lands-content';
 import { useLandRouter } from 'hooks/useLandRouter';
 import { getLands } from 'lib/api/land.api';
 import { normalizeLandQuery } from 'lib/utils/normalizeLandQuery';
+import DemandModal from 'components/common/demand-modal';
+import { useCallback, useState } from 'react';
 
 export async function getServerSideProps({ query }) {
     try {
@@ -38,6 +40,10 @@ export async function getServerSideProps({ query }) {
 
 const LandPage = ({ lands, meta }) => {
     const { query, search, paginate } = useLandRouter();
+        const [isDemandOpen, setIsDemandOpen] = useState(false);
+
+    const openDemandModal = useCallback(() => setIsDemandOpen(true), []);
+    const closeDemandModal = useCallback(() => setIsDemandOpen(false), []);
 
     return (
         <>
@@ -53,6 +59,14 @@ const LandPage = ({ lands, meta }) => {
                     <Breadcrumb
                         title={`Tất cả ${meta?.itemCount ?? 0} bất động sản`}
                     />
+
+                    <button
+                        type="button"
+                        className="btn-get-demand"
+                        onClick={openDemandModal}
+                    >
+                        Gửi yêu cầu tìm nhà
+                    </button>
                 </div>
 
                 <div className="lands-main">
@@ -71,6 +85,14 @@ const LandPage = ({ lands, meta }) => {
                         />
                     </main>
                 </div>
+
+                <DemandModal
+                    open={isDemandOpen}
+                    onClose={closeDemandModal}
+                    label="nhà"
+                    placeholder="VD: Cần mua nhà hẻm xe hơi Q.Gò Vấp, 4x15m, giá 5-6 tỷ, sổ hồng riêng..."
+                    timeLabel="Thời gian dự kiến"
+                />
             </section>
         </>
     );

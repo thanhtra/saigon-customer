@@ -8,6 +8,8 @@ import { normalizeRoomQuery } from 'lib/utils/normalizeRoomQuery';
 import { PageUrl, UserRole } from 'lib/constants/tech';
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
+import DemandModal from 'components/common/demand-modal';
+import { useCallback, useState } from 'react';
 
 export async function getServerSideProps({ query }) {
     try {
@@ -42,9 +44,14 @@ export async function getServerSideProps({ query }) {
 const RentalPage = ({ rooms, meta }) => {
     const { query, search, paginate } = useRoomRouter();
     const { user } = useSelector(state => state.users);
+    const [isDemandOpen, setIsDemandOpen] = useState(false);
+
     const isAdmin = user?.role === UserRole.Admin;
     const isSales = user?.role === UserRole.Sale;
     const hasAccess = isAdmin || isSales;
+
+    const openDemandModal = useCallback(() => setIsDemandOpen(true), []);
+    const closeDemandModal = useCallback(() => setIsDemandOpen(false), []);
 
     return (
         <>
@@ -60,6 +67,14 @@ const RentalPage = ({ rooms, meta }) => {
                     <Breadcrumb
                         title={`Tất cả ${meta?.itemCount ?? 0} nhà ở cho thuê`}
                     />
+
+                    <button
+                        type="button"
+                        className="btn-get-demand"
+                        onClick={openDemandModal}
+                    >
+                        Gửi yêu cầu tìm phòng
+                    </button>
 
                     {hasAccess && (
                         <Link href={PageUrl.CustomerDemand}>
@@ -86,6 +101,11 @@ const RentalPage = ({ rooms, meta }) => {
                         />
                     </main>
                 </div>
+
+                <DemandModal
+                    open={isDemandOpen}
+                    onClose={closeDemandModal}
+                />
             </section>
         </>
     );
