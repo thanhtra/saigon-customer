@@ -5,8 +5,9 @@ import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 
 export default function PopupContact({ isShow, hideModal, contact }) {
-    if (!isShow) return null;
     useLockBodyScroll(isShow);
+
+    if (!isShow) return null;
 
     const phone = contact?.phone || '';
     const zaloLink = phone ? `https://zalo.me/${phone}` : '';
