@@ -153,9 +153,9 @@ export default function DemandModal({
                     </h3>
 
                     <p className="modal-notice">
-                        <strong>Lưu ý:</strong> Hệ thống nhận tìm (mua hoặc cho thuê) nhà nguyên căn,
-                        căn hộ dịch vụ (CHDV), phòng trọ, mặt bằng kinh doanh và văn
-                        phòng tại khu vực TP.HCM.
+                        <strong>Lưu ý:</strong> Hệ thống nhận tìm (mua hoặc thuê) nhà nguyên căn,
+                        căn hộ dịch vụ, phòng trọ, mặt bằng kinh doanh, văn
+                        phòng, đất tại khu vực TP.HCM (cũ)
                     </p>
 
                     <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
