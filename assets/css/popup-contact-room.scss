@@ -6,30 +6,32 @@
     position: fixed;
     inset: 0;
     z-index: 99999;
-
     background: rgba(15, 23, 42, 0.55);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
+    overscroll-behavior: contain;
+    touch-action: none; // chặn vuốt trên vùng overlay (nền mờ)
 
     .contact-modal {
         width: min(520px, 100%);
         background: #fff;
         border-radius: 16px;
         overflow: hidden;
-
         border: 1px solid rgba(0, 0, 0, 0.06);
         box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
-
         transform: translateY(0);
         animation: contactModalIn 0.18s ease;
-
         overflow: auto;
         height: 100%;
+        max-height: calc(100vh - 40px);
+        max-height: calc(100dvh - 40px); // tránh thanh địa chỉ mobile che popup
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y; // cho phép cuộn dọc bên trong popup
     }
 
     @keyframes contactModalIn {

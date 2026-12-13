@@ -3,18 +3,19 @@ import NProgress from 'nprogress';
 import { useCallback, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
-
 import InputField from 'components/common/form/InputField';
 import { registerAfterBooking } from 'lib/api/user.api';
 import { PHONE_REGEX } from 'lib/constants/tech';
 import { handleApiError } from 'lib/utils/handleApiError';
 import Portal from 'components/common/portal';
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 export default function RegisterAfterBookingModal({
     open,
     onClose,
     prefill,
 }) {
+    useLockBodyScroll(open);
 
     const {
         control,

@@ -1,10 +1,11 @@
 
 import Portal from 'components/common/portal';
 import { CustomerTypeOptions, FieldCooperationLabels } from 'lib/constants/data';
-
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 export default function PopupContact({ isShow, hideModal, contact }) {
     if (!isShow) return null;
+    useLockBodyScroll(isShow);
 
     const phone = contact?.phone || '';
     const zaloLink = phone ? `https://zalo.me/${phone}` : '';

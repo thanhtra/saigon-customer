@@ -9,6 +9,7 @@ import { useCallback, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 // "YYYY-MM-DDTHH:mm" theo giờ máy, cùng định dạng với giá trị của datetime-local
 const nowLocalString = () => {
@@ -28,6 +29,7 @@ export default function DemandModal({
     placeholder = 'VD: Tìm phòng trọ Q.Gò Vấp, giá 3-4 triệu, có gác, cho nuôi mèo...',
     timeLabel = 'Thời gian vào ở'
 }) {
+    useLockBodyScroll(open);
     const { user } = useSelector((state) => state.users);
 
     const {

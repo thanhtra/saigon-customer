@@ -22,6 +22,7 @@ import {
 import { LandTypeOptions, LegalStatusOptions, FurnitureStatusOptions, HouseDirectionOptions, LandAmenityOptions } from 'lib/constants/data';
 
 import { DEFAULT_PROVINCE_ID } from 'lib/locations/const';
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 const RESET_FILTER_WITH_DEFAULT_PROVINCE = {
     ...INIT_LAND_FILTER,
@@ -35,6 +36,8 @@ const LandFilter = ({ searchLands, query }) => {
     const isPopupFilterOpen = useSelector(
         state => state.commons.isPopupFilterOpen
     );
+
+    useLockBodyScroll(isPopupFilterOpen);
 
     const [filters, setFilters] = useState(INIT_LAND_FILTER);
     const [provinces, setProvinces] = useState([]);

@@ -11,9 +11,11 @@ import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { UserRole } from 'lib/constants/tech';
 import Portal from 'components/common/portal';
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 
 export default function BookingModal({ open, onClose, roomId, rentalId, title, address, onRequireRegister }) {
+    useLockBodyScroll(open);
     const { user } = useSelector(state => state.users)
 
     const {

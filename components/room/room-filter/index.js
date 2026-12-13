@@ -24,6 +24,7 @@ import { RentalTypeOptions } from 'lib/constants/data';
 
 import { RentalAmenityOptions } from 'lib/constants/data';
 import { DEFAULT_PROVINCE_ID } from 'lib/locations/const';
+import useLockBodyScroll from 'hooks/useLockBodyScroll';
 
 const RESET_FILTER_WITH_DEFAULT_PROVINCE = {
     ...INIT_ROOM_FILTER,
@@ -37,6 +38,8 @@ const RoomFilter = ({ searchRooms, query }) => {
     const isPopupFilterOpen = useSelector(
         state => state.commons.isPopupFilterOpen
     );
+
+    useLockBodyScroll(isPopupFilterOpen);
 
     const [filters, setFilters] = useState(INIT_ROOM_FILTER);
     const [provinces, setProvinces] = useState([]);

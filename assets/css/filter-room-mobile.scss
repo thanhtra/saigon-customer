@@ -18,6 +18,8 @@ $form-error-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15);
 /* Overlay của reactjs-popup */
 .popup-filter-rooms-overlay {
     background: rgba(0, 0, 0, 0.45);
+    overscroll-behavior: contain;
+    touch-action: none;
 
     /* Container popup của reactjs-popup */
     .popup-filter-rooms-content {
@@ -38,6 +40,7 @@ $form-error-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15);
         bottom: 0;
 
         height: 90vh;
+        height: 90dvh;
         background: #fff;
         border-radius: 16px 16px 0 0;
         box-shadow: rgba(0, 0, 0, 0.2) 0px 6px 30px;
@@ -94,8 +97,9 @@ $form-error-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15);
             overflow-y: auto;
             padding: 14px;
             background: #f6f7f8;
-
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
         }
 
         /* ==============================
