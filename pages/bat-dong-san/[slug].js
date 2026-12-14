@@ -6,7 +6,7 @@ import Description from 'components/land/land-description';
 import LandGallery from 'components/land/land-gallery';
 import { getContact, getLandDetail } from 'lib/api/land.api';
 import { PageUrl, UserRole } from 'lib/constants/tech';
-import { formatVnd, formatArea } from 'lib/utils';
+import { formatArea } from 'lib/utils';
 import { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -353,7 +353,7 @@ const LandDetailPage = ({ land, categories }) => {
 
     const uploads = land?.uploads || [];
     const coverImage = uploads.find(u => u.is_cover) || uploads.find(u => u.file_path);
-    const title = `${land.title} - ${formatVnd(land.price)}`;
+    const title = `${land.title} - ${land.price} tỷ`;
     const description = `${land.title}, ${land?.address_detail_display}. Giá tốt, pháp lý rõ ràng.`;
     const filePath = coverImage?.file_path;
     const ogImage = filePath
