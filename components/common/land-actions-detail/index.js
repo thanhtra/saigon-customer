@@ -36,13 +36,14 @@ const LandActionsDetail = ({
 
     const handleShare = useCallback(async () => {
         const url = window.location.href;
+        const shareText = `${title}\n${url}`;
 
         try {
             if (navigator.share) {
-                await navigator.share({ title, text: title, url });
+                await navigator.share({ text: shareText });
             } else {
-                await navigator.clipboard.writeText(url);
-                toast.success('Đã sao chép link nhà');
+                await navigator.clipboard.writeText(shareText);
+                toast.success('Đã sao chép tiêu đề và link nhà');
             }
         } catch {
             // toast.error('Không thể chia sẻ liên kết');

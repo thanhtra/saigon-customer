@@ -53,16 +53,13 @@ export default function RoomActions({
         try {
             const origin = window.location.origin;
             const detailUrl = `${origin}${PageUrl.Rental}/${slug}`;
+            const shareText = `${title}\n${detailUrl}`;
 
             if (navigator.share) {
-                await navigator.share({
-                    title,
-                    text: title,
-                    url: detailUrl,
-                });
+                await navigator.share({ text: shareText });
             } else {
-                await navigator.clipboard.writeText(detailUrl);
-                toast.success('Đã sao chép link phòng');
+                await navigator.clipboard.writeText(shareText);
+                toast.success('Đã sao chép tiêu đề và link phòng');
             }
         } catch (error) {
             // toast.error('Không thể chia sẻ liên kết');
