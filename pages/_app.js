@@ -1,4 +1,3 @@
-
 import 'assets/css/main.scss';
 import Layout from 'components/common/layout-main';
 import { wrapper } from 'lib/store';
@@ -19,8 +18,6 @@ import 'swiper/css/thumbs';
 
 NProgress.configure({ easing: 'ease', showSpinner: false });
 
-
-
 function MyApp({ Component, ...rest }) {
     const { store, props } = wrapper.useWrappedStore(rest);
     const { pageProps } = props;
@@ -40,6 +37,16 @@ function MyApp({ Component, ...rest }) {
         };
     }, []);
 
+    const content = (
+        <AuthInitializer>
+            <Layout>
+                <ToastContainer autoClose={2000} />
+                <Component {...pageProps} />
+            </Layout>
+        </AuthInitializer>
+    );
+
+    const isServer = typeof window === 'undefined';
 
     return (
         <>
@@ -56,16 +63,13 @@ function MyApp({ Component, ...rest }) {
             </Head>
 
             <Provider store={store}>
-                <PersistGate
-                    persistor={store.__persistor}
-                >
-                    <AuthInitializer>
-                        <Layout>
-                            <ToastContainer autoClose={2000} />
-                            <Component {...pageProps} />
-                        </Layout>
-                    </AuthInitializer>
-                </PersistGate>
+                {isServer ? (
+                    content
+                ) : (
+                    <PersistGate persistor={store.__persistor} loading={content}>
+                        {content}
+                    </PersistGate>
+                )}
             </Provider>
         </>
     );
