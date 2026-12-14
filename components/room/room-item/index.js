@@ -3,12 +3,11 @@ import { RentalAmenityOptions, RentalTypeLabels } from 'lib/constants/data';
 import { PageUrl } from 'lib/constants/tech';
 import { formatArea, formatVnd } from 'lib/utils/index';
 import Link from 'next/link';
-const { NEXT_PUBLIC_API_URL } = process.env;
 
 const RoomItem = ({ room }) => {
     const { id, slug, title, price, area, rental, updatedAt, uploads, amenities, floor, room_code } = room;
 
-    const bkUrl = `${NEXT_PUBLIC_API_URL}/uploads`;
+    const bkUrl = `${process.env.NEXT_PUBLIC_API_URL}/uploads`;
     const coverImage = uploads?.find(upload => upload.is_cover);
     const subImages = uploads
         ?.filter(upload => !upload.is_cover)

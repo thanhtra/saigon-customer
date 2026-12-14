@@ -25,8 +25,7 @@ const CustomerItem = ({ customer }) => {
         uploads = [],
     } = room;
 
-    const { NEXT_PUBLIC_API_URL } = process.env;
-    const uploadBaseUrl = `${NEXT_PUBLIC_API_URL}/uploads`;
+    const uploadBaseUrl = `${process.env.NEXT_PUBLIC_API_URL}/uploads`;
 
     const coverImage = uploads.find(img => img.is_cover) || uploads[0];
 

@@ -28,8 +28,7 @@ const MyHouseItem = ({ house, onStatusUpdated }) => {
         uploads = [],
     } = house;
 
-    const { NEXT_PUBLIC_API_URL } = process.env;
-    const bkUrl = `${NEXT_PUBLIC_API_URL}/uploads`;
+    const bkUrl = `${process.env.NEXT_PUBLIC_API_URL}/uploads`;
 
     const coverImage = uploads?.find(upload => upload.is_cover);
     const subImages = uploads
