@@ -1,7 +1,6 @@
 
 import Breadcrumb from 'components/common/breadcrumb';
 import PopupContact from 'components/common/popup-contact-land';
-import SeoHead from 'components/common/seo-head';
 import LandContent from 'components/land/land-content';
 import Description from 'components/land/land-description';
 import LandGallery from 'components/land/land-gallery';
@@ -20,6 +19,7 @@ import {
 } from 'lib/constants/data';
 import AffiliateCategorySection from 'components/common/affiliate-category-section';
 import { shopeeCategories } from 'lib/constants/affiliate';
+import Head from 'next/head';
 
 
 
@@ -351,23 +351,28 @@ const LandDetailPage = ({ land, categories }) => {
     };
 
 
-    const coverImage = land?.uploads?.find(upload => upload.is_cover);
+    const uploads = land?.uploads || [];
+    const coverImage = uploads.find(u => u.is_cover) || uploads.find(u => u.file_path);
     const title = `${land.title} - ${formatVnd(land.price)}`;
     const description = `${land.title}, ${land?.address_detail_display}. Giá tốt, pháp lý rõ ràng.`;
-    const bkUrl = `${process.env.NEXT_PUBLIC_API_URL}/uploads`;
     const filePath = coverImage?.file_path;
-    const ogImage = filePath ? `${bkUrl}${filePath}` : 'https://tratimnha.com/og/land.jpg';
+    const ogImage = filePath
+        ? `${process.env.NEXT_PUBLIC_API_URL}/uploads${filePath}`
+        : 'https://tratimnha.com/og/land.jpg';
     const url = `https://tratimnha.com/bat-dong-san/${land.slug}`;
 
     return (
         <>
-            {/* <SeoHead
-                title={title}
-                description={description}
-                image={ogImage}
-                url={url}
-                type="article"
-            /> */}
+            <Head>
+                <title>{title}</title>
+                <meta key="description" name="description" content={description} />
+                <meta key="og:type" property="og:type" content="article" />
+                <meta key="og:title" property="og:title" content={title} />
+                <meta key="og:description" property="og:description" content={description} />
+                <meta key="og:image" property="og:image" content={ogImage} />
+                <meta key="og:image:secure_url" property="og:image:secure_url" content={ogImage} />
+                <meta key="og:url" property="og:url" content={url} />
+            </Head>
 
             <section className="container land-detail-page">
                 <div className="page-head">

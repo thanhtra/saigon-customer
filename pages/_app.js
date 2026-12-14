@@ -46,6 +46,14 @@ function MyApp({ Component, ...rest }) {
             <Head>
                 <title>Tìm một nơi ở tốt</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+                <meta key="og:type" property="og:type" content="website" />
+                <meta key="og:title" property="og:title" content="Bất động sản Sài Gòn - Mua bán & Cho thuê" />
+                <meta key="og:description" property="og:description" content="Nền tảng mua bán, cho thuê nhà phố và phòng trọ tại Sài Gòn. Minh bạch - Uy tín - Hiệu quả." />
+                <meta key="og:image" property="og:image" content="https://tratimnha.com/og/home.jpg" />
+                <meta key="og:url" property="og:url" content="https://tratimnha.com/" />
+                <meta key="og:site_name" property="og:site_name" content="Bất động sản Sài Gòn" />
+                <meta key="og:locale" property="og:locale" content="vi_VN" />
             </Head>
 
             <Provider store={store}>

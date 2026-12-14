@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
-import SeoHead from 'components/common/seo-head';
 import Breadcrumb from 'components/common/breadcrumb';
 import { shopeeCategories } from 'lib/constants/affiliate';
+import Head from 'next/head';
 
 const FALLBACK_IMAGE = '/affiliate/placeholder.png';
 const PAGE_URL = 'https://tratimnha.com/san-pham';
+const PAGE_TITLE = 'Danh mục sản phẩm | Deal ngon mỗi ngày';
+const PAGE_DESCRIPTION = 'Tổng hợp danh mục sản phẩm: đặc sản, thời trang, gia dụng, đồ dùng nhà ở. Bấm xem ưu đãi mới nhất.';
+const OG_IMAGE = 'https://tratimnha.com/og/san-pham.jpg';
 
 export async function getServerSideProps() {
     try {
@@ -40,17 +43,24 @@ export default function ProductCategoryPage({ categories = [] }) {
 
     return (
         <>
-            <SeoHead
-                title="Danh mục sản phẩm Shopee | Deal ngon mỗi ngày"
-                description="Tổng hợp danh mục sản phẩm Shopee: đặc sản, thời trang, gia dụng, đồ dùng nhà ở. Bấm xem ưu đãi mới nhất."
-                image="https://tratimnha.com/og/san-pham.jpg"
-                url={PAGE_URL}
-            />
+            <Head>
+                <title>{PAGE_TITLE}</title>
+                <meta key="description" name="description" content={PAGE_DESCRIPTION} />
+                <link key="canonical" rel="canonical" href={PAGE_URL} />
 
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+                <meta key="og:type" property="og:type" content="website" />
+                <meta key="og:title" property="og:title" content={PAGE_TITLE} />
+                <meta key="og:description" property="og:description" content={PAGE_DESCRIPTION} />
+                <meta key="og:image" property="og:image" content={OG_IMAGE} />
+                <meta key="og:image:secure_url" property="og:image:secure_url" content={OG_IMAGE} />
+                <meta key="og:url" property="og:url" content={PAGE_URL} />
+
+                <script
+                    key="ld-json"
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
+            </Head>
 
             <section className="container category-page">
                 <div className="page-head">

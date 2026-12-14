@@ -1,5 +1,4 @@
 import Breadcrumb from 'components/common/breadcrumb';
-import SeoHead from 'components/common/seo-head';
 import RoomFilter from 'components/room/room-filter';
 import RoomsContent from 'components/room/rooms-content';
 import { useRoomRouter } from 'hooks/useRoomRouter';
@@ -10,6 +9,10 @@ import Link from 'next/link';
 import { useSelector } from 'react-redux';
 import DemandModal from 'components/common/demand-modal';
 import { useCallback, useState } from 'react';
+import Head from 'next/head';
+
+const PAGE_URL = 'https://tratimnha.com/nha-o-cho-thue';
+const OG_IMAGE = 'https://tratimnha.com/og/room.jpg';
 
 export async function getServerSideProps({ query }) {
     try {
@@ -53,14 +56,25 @@ const RentalPage = ({ rooms, meta }) => {
     const openDemandModal = useCallback(() => setIsDemandOpen(true), []);
     const closeDemandModal = useCallback(() => setIsDemandOpen(false), []);
 
+    const total = meta?.itemCount ?? 0;
+    const pageTitle = `Nhà ở cho thuê Sài Gòn - ${total} phòng trọ, căn hộ giá tốt`;
+    const pageDescription = `Tổng hợp ${total} nhà ở, phòng trọ cho thuê tại Sài Gòn. Giá công khai, thông tin rõ ràng, lọc theo khu vực và mức giá.`;
+
+
     return (
         <>
-            {/* <SeoHead
-                title="Nhà ở cho thuê tại Sài Gòn | Phòng trọ, căn hộ, nhà nguyên căn"
-                description="Tổng hợp nhà ở cho thuê tại Sài Gòn: phòng trọ, căn hộ, nhà nguyên căn chính chủ. Giá tốt, cập nhật liên tục."
-                image="https://tratimnha.com/og/room.jpg"
-                url="https://tratimnha.com/nha-o-cho-thue"
-            /> */}
+            <Head>
+                <title>{pageTitle}</title>
+                <meta key="description" name="description" content={pageDescription} />
+                <link key="canonical" rel="canonical" href={PAGE_URL} />
+
+                <meta key="og:type" property="og:type" content="website" />
+                <meta key="og:title" property="og:title" content={pageTitle} />
+                <meta key="og:description" property="og:description" content={pageDescription} />
+                <meta key="og:image" property="og:image" content={OG_IMAGE} />
+                <meta key="og:image:secure_url" property="og:image:secure_url" content={OG_IMAGE} />
+                <meta key="og:url" property="og:url" content={PAGE_URL} />
+            </Head>
 
             <section className="container rooms-page">
                 <div className="page-head">
