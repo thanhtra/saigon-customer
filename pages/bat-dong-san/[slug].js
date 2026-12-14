@@ -353,7 +353,7 @@ const LandDetailPage = ({ land, categories }) => {
 
     const uploads = land?.uploads || [];
     const coverImage = uploads.find(u => u.is_cover) || uploads.find(u => u.file_path);
-    const title = `${land.title} - ${land.price} tỷ`;
+    const title = `${land.title} - ${Number(land.price)} tỷ`;
     const description = `${land.title}, ${land?.address_detail_display}. Giá tốt, pháp lý rõ ràng.`;
     const filePath = coverImage?.file_path;
     const ogImage = filePath
