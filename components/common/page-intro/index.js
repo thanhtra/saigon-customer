@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
@@ -9,7 +10,11 @@ import 'swiper/css/pagination';
 import { SLIDES } from 'lib/constants/data';
 
 const PageIntro = () => (
-    <section className="page-intro" aria-roledescription="carousel" aria-label="Giới thiệu">
+    <section
+        className="page-intro"
+        aria-roledescription="carousel"
+        aria-label="Giới thiệu"
+    >
         <Swiper
             modules={[Autoplay, EffectFade, Pagination]}
             autoplay={{
@@ -26,21 +31,26 @@ const PageIntro = () => (
             {SLIDES.map((item, index) => (
                 <SwiperSlide key={item.title || index}>
                     <div className="page-intro-slide">
-                        {/* Ảnh slide đầu ưu tiên tải trước để cải thiện LCP */}
                         <Image
                             src={item.image}
-                            alt=""
+                            alt={item.title || 'Giới thiệu TraTimNha'}
                             layout="fill"
                             objectFit="cover"
                             sizes="100vw"
                             quality={70}
                             priority={index === 0}
+                            loading={index === 0 ? 'eager' : 'lazy'}
                             className="page-intro-bg"
                         />
+
                         <div className="container">
                             <div className="page-intro-slide-content">
-                                <h2 className="p-i-title">{item.title}</h2>
-                                <p className="p-i-desc">{item.desc}</p>
+                                <h2 className="p-i-title">
+                                    {item.title}
+                                </h2>
+                                <p className="p-i-desc">
+                                    {item.desc}
+                                </p>
                             </div>
                         </div>
                     </div>

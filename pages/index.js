@@ -180,9 +180,14 @@ const IndexPage = () => {
                 layout="fill"
                 objectFit="cover"
                 sizes="(min-width: 768px) 60vw, 100vw"
+                quality={75}
+                priority={index === 0}
+                loading={index === 0 ? 'eager' : 'lazy'}
                 className="bg-image"
               />
+
               <div className="overlay" />
+
               <div className="h-content">
                 <p className="f-i-title">{item.title}</p>
                 <FeaturedAction item={item} />
