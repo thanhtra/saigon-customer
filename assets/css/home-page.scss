@@ -103,7 +103,8 @@ input:focus-visible {
   .page-intro-slide {
     position: relative;
     height: 380px;
-    background: #1c1c1c;
+    // Nền hiển thị trong lúc ảnh đang tải: tông xanh thương hiệu thay vì gần đen
+    background: linear-gradient(135deg, #2c5364, #3f7a68);
 
     @include breakpoint(tablet) {
       height: 560px;

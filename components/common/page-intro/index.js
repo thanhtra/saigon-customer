@@ -33,6 +33,7 @@ const PageIntro = () => (
                             layout="fill"
                             objectFit="cover"
                             sizes="100vw"
+                            quality={70}
                             priority={index === 0}
                             className="page-intro-bg"
                         />
