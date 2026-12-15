@@ -5,6 +5,8 @@ import { updateUser } from 'lib/api/user.api';
 import NProgress from 'nprogress'
 import { useState } from 'react'
 
+const EMAIL_PATTERN = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
+
 const Subscribe = () => {
     const { user } = useSelector(state => state.users)
     const [loading, setLoading] = useState(false)
@@ -15,9 +17,7 @@ const Subscribe = () => {
         reset,
         formState: { errors }
     } = useForm({
-        defaultValues: {
-            email: ''
-        }
+        defaultValues: { email: '' }
     })
 
     const onSubmit = async (data) => {
@@ -30,10 +30,7 @@ const Subscribe = () => {
         NProgress.start()
 
         try {
-            const res = await updateUser({
-                id: user.id,
-                email: data.email
-            })
+            const res = await updateUser({ id: user.id, email: data.email })
 
             if (res?.success) {
                 toast.success('Đăng ký nhận tin thành công!')
@@ -50,47 +47,51 @@ const Subscribe = () => {
     }
 
     return (
-        <section className="subscribe-section">
+        <section className="subscribe-section container" id="contact">
             <div
                 className="subscribe-box"
                 style={{ backgroundImage: 'url(/images/subscribe.jpg)' }}
             >
                 <div className="subscribe-content">
-                    <h3>Nhận tin BĐS Gò Vấp sớm nhất</h3>
-                    <p>
-                        Nhà phố chính chủ • Phòng trọ mới • Tool & dịch vụ BĐS hữu ích
-                    </p>
+                    <h2>Nhận tin BĐS Gò Vấp sớm nhất</h2>
+                    <p>Nhà phố chính chủ • Phòng trọ mới • Tool & dịch vụ BĐS hữu ích</p>
 
                     <form
                         className="subscribe-form"
                         onSubmit={handleSubmit(onSubmit)}
-                        autoComplete="off"
+                        autoComplete="on"
+                        noValidate
                     >
-                        <div className="input-group">
-                            <i className="icon-send"></i>
-                            <input
-                                type="email"
-                                placeholder="Nhập email của bạn"
-                                {...register('email', {
-                                    required: 'Vui lòng nhập email',
-                                    pattern: {
-                                        value: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i,
-                                        message: 'Email không hợp lệ'
-                                    }
-                                })}
-                                disabled={loading}
-                            />
+                        <div className="field">
+                            <div className="input-group">
+                                <label htmlFor="subscribe-email" className="sr-only">
+                                    Email của bạn
+                                </label>
+                                <i className="icon-send" aria-hidden="true"></i>
+                                <input
+                                    id="subscribe-email"
+                                    type="email"
+                                    inputMode="email"
+                                    autoComplete="email"
+                                    placeholder="Nhập email của bạn"
+                                    aria-invalid={errors.email ? 'true' : 'false'}
+                                    aria-describedby={errors.email ? 'subscribe-email-error' : undefined}
+                                    disabled={loading}
+                                    {...register('email', {
+                                        required: 'Vui lòng nhập email',
+                                        pattern: { value: EMAIL_PATTERN, message: 'Email không hợp lệ' }
+                                    })}
+                                />
+                            </div>
+
+                            {errors.email && (
+                                <p id="subscribe-email-error" className="message-error" role="alert">
+                                    {errors.email.message}
+                                </p>
+                            )}
                         </div>
 
-                        {errors.email && (
-                            <p className="message-error">{errors.email.message}</p>
-                        )}
-
-                        <button
-                            type="submit"
-                            className="btn-submit"
-                            disabled={loading}
-                        >
+                        <button type="submit" className="btn-submit" disabled={loading}>
                             {loading ? 'Đang đăng ký...' : 'Đăng ký nhận tin'}
                         </button>
                     </form>
