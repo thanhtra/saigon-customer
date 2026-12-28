@@ -77,8 +77,11 @@ const RoomDetailPage = ({ room, categories }) => {
 
     const htmlToText = (html = '') => {
         const div = document.createElement('div');
-        div.innerHTML = html;
-        return div.textContent || div.innerText || '';
+        div.innerHTML = (html || '')
+            .replace(/<br\s*\/?>\n?/gi, '\n')
+            .replace(/<\/(p|div|li)>\n?/gi, '\n');
+
+        return (div.textContent || '').replace(/\u00a0/g, ' ').trim();
     };
 
     const buildSalesContent = () => {
@@ -139,6 +142,7 @@ const RoomDetailPage = ({ room, categories }) => {
             room.max_people ? `Ở tối đa: ${room.max_people} người` : null,
             room.area ? `Diện tích: ${room.area} m²` : null,
             amenitiesText,
+            rental.note?.trim(),
             cleanDescription,
             '',
             '----------------',
