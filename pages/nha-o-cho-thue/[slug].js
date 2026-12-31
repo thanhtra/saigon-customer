@@ -343,6 +343,7 @@ const RoomDetailPage = ({ room, categories }) => {
                     isShow={isContactOpen}
                     hideModal={closeContactModal}
                     contact={contact}
+                    roomLink={url}
                 />
             </section>
         </>

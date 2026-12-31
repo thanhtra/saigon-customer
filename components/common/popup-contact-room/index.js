@@ -2,14 +2,60 @@
 import Portal from 'components/common/portal';
 import { CustomerTypeOptions, FieldCooperationLabels } from 'lib/constants/data';
 import useLockBodyScroll from 'hooks/useLockBodyScroll';
+import { useEffect, useState } from 'react';
 
-export default function PopupContact({ isShow, hideModal, contact }) {
+const getHouseNumber = (address = '') => {
+    const match = address
+        .normalize('NFC')
+        .match(/^\s*(?:số\s*(?:nhà\s*)?)?(\d+[a-z]?(?:[\/-]\d+[a-z]?)*)/i);
+
+    return match ? match[1] : '';
+};
+
+export default function PopupContact({ isShow, hideModal, contact, roomLink }) {
     useLockBodyScroll(isShow);
+    const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        setCopied(false);
+    }, [isShow, roomLink]);
+
+    const [copiedNumber, setCopiedNumber] = useState(false);
+    const houseNumber = getHouseNumber(contact?.address_detail);
+
+    useEffect(() => {
+        setCopiedNumber(false);
+    }, [isShow, contact?.address_detail]);
+
+    const handleCopyHouseNumber = async () => {
+        if (!houseNumber) return;
+
+        try {
+            await navigator.clipboard.writeText(houseNumber);
+            setCopiedNumber(true);
+        } catch {
+            window.prompt('Sao chép số nhà:', houseNumber);
+        }
+    };
 
     if (!isShow) return null;
 
     const phone = contact?.phone || '';
     const zaloLink = phone ? `https://zalo.me/${phone}` : '';
+
+    const message = `Anh chị ơi, phòng này còn trống không ạ? Anh chị còn phòng trống ở đâu gửi em thông tin luôn nhé!\n${roomLink || ''}`;
+
+    const handleCopyMessage = async () => {
+        try {
+            await navigator.clipboard.writeText(message);
+            setCopied(true);
+        } catch {
+            // Trình duyệt chặn clipboard: hiện hộp thoại để copy tay
+            window.prompt('Sao chép nội dung tin nhắn:', message);
+        }
+    };
+
+
 
     const collaboratorTypeText = CustomerTypeOptions[contact?.type] || (contact?.type ? String(contact.type) : '---');
 
@@ -75,9 +121,17 @@ export default function PopupContact({ isShow, hideModal, contact }) {
                             )}
 
                             {!!contact?.address_detail && (
-                                <div className="contact-row full">
+                                <div
+                                    className="contact-row full"
+                                    onClick={handleCopyHouseNumber}
+                                    style={{ cursor: houseNumber ? 'pointer' : 'default' }}
+                                    title={houseNumber ? `Bấm để sao chép số ${houseNumber}` : undefined}
+                                >
                                     <span className="label">📍 Địa chỉ thực tế</span>
-                                    <span className="value">{contact.address_detail}</span>
+                                    <span className="value">
+                                        {contact.address_detail}
+                                        {houseNumber && (copiedNumber ? ` ✅ Đã sao chép` : ' 📋')}
+                                    </span>
                                 </div>
                             )}
 
@@ -116,6 +170,14 @@ export default function PopupContact({ isShow, hideModal, contact }) {
                         </div>
 
                         <div className="contact-actions">
+                            <button
+                                type="button"
+                                className={`btn-action copy ${roomLink ? '' : 'disabled'}`}
+                                onClick={handleCopyMessage}
+                                disabled={!roomLink}
+                            >
+                                {copied ? '✅ Đã sao chép' : '📋 Hỏi phòng'}
+                            </button>
                             <a
                                 className={`btn-action call ${phone ? '' : 'disabled'}`}
                                 href={phone ? `tel:${phone}` : '#'}
